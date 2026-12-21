@@ -68,6 +68,7 @@ textarea{min-height:90px;resize:vertical}
 <div id="jb"></div>
 <div class="menu">
 <button onclick="newP()"><span class="ic">🔐</span><span><b>Create a Lock</b><small>Naya unlock link banao</small></span></button>
+<button onclick="go('history')"><span class="ic">🕘</span><span><b>History</b><small>Aapke bane hue links</small></span></button>
 <button onclick="go('report');rs()"><span class="ic">🚩</span><span><b>Report issue / Delete request</b><small>Admin ko message bhejo</small></span></button>
 </div><div id="ha"></div></section>
 
@@ -92,6 +93,10 @@ textarea{min-height:90px;resize:vertical}
 </section>
 
 </section>
+
+<section class="page" id="history"><div class="top"><button class="back" onclick="go('home')">‹</button><h2>History 🕘</h2></div><p class="mu">Ye sirf aapke is phone me save hai.</p>
+<div class="acts" style="margin:8px 0 4px"><button class="btn o sm" onclick="expH()">⬆️ Export</button><button class="btn o sm" onclick="$('imf').click()">⬇️ Import</button></div>
+<input type="file" id="imf" accept=".dklinks,.json,application/json" style="display:none" onchange="impH(this)"><div id="hl"></div></section>
 
 <section class="page" id="report"><div class="top"><button class="back" onclick="go('home')">‹</button><h2>Report / Delete request 🚩</h2></div>
 <div class="card"><p class="mu">Issue likho ya delete request bhejo (link bhi likh dena). 48 ghante me sirf 1 baar bhej sakte ho.</p><textarea id="rm" maxlength="800" style="margin-top:10px" placeholder="Apna message likho…"></textarea><button class="btn w" style="margin-top:10px" onclick="sendR()">Send ✉️</button></div><div id="rr"></div></section>
@@ -122,8 +127,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 let DB=[];try{DB=JSON.parse(localStorage.getItem('dk_links')||'[]')}catch(e){}
 const save=()=>{try{localStorage.setItem('dk_links',JSON.stringify(DB))}catch(e){}};
 let cur='',editId=null;
-function go(p){document.querySelectorAll('.page').forEach(x=>x.classList.remove('on'));$(p).classList.add('on');scrollTo(0,0);
- }
+function go(p){document.querySelectorAll('.page').forEach(x=>x.classList.remove('on'));$(p).classList.add('on');scrollTo(0,0);if(p=='history')hist()}
 function toast(m){const t=$('ts');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),2000)}
 function cp(t){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('Copied ✅')).catch(()=>{prompt('Copy karo:',t)})}
 function sh(u){navigator.share?navigator.share({title:'DK LINKS UNLOCKER',url:u}).catch(()=>{}):cp(u)}
@@ -150,6 +154,7 @@ async function gen(){
  if(!mains.length)return toast('Main link daalo');
  const p={id:editId||Date.now().toString(36),name:$('pn').value.trim(),title:$('pt').value.trim(),desc:$('pd').value.trim(),tasks,mains,ad:$('ad').value,adn:Math.min(4,+$('an').value||1),ts:Date.now()};
  
+ const i=DB.findIndex(x=>x.id==p.id);i<0?DB.unshift(p):DB[i]=p;save();
  try{await cloud(p)}catch(e){toast('Cloud save fail, rules check karo')}
  cur=mkl(p);$('ro').textContent=cur;go('result')}
 function unlockView(o){
@@ -170,6 +175,33 @@ function unlockView(o){
  up()}
 
 let CFG={};
+async function hist(){const h=$('hl');let notes='';
+ if(FB_ON&&DB.length){for(const p of [...DB]){try{const r=await db.collection('deleteRequests').doc(p.id).get();
+  if(r.exists){const st=r.data().status;
+   if(st=='approved'){notes+=`<div class="card"><b>✅ Your delete request is approved</b><div class="mu">"${esc(p.name)}" ka link band kar diya gaya hai.</div></div>`;DB=DB.filter(x=>x.id!=p.id)}
+   else if(st=='cancelled'&&p.dr){notes+=`<div class="card"><b>❌ Delete request cancel ho gayi</b><div class="mu">"${esc(p.name)}" abhi active hai.</div></div>`;p.dr=''}
+   else if(st=='pending')p.dr='pending'}}catch(e){}}
+  save()}
+ h.innerHTML=notes+(DB.length?DB.map(p=>`<div class="card"><b>🔐 ${esc(p.name)}</b>${p.dr=='pending'?' <span class="mu">⏳ Delete request pending</span>':''}<div class="mu">${p.tasks.length} links • ${p.mains.length} main • ${new Date(p.ts).toLocaleDateString()}</div>
+  <div class="acts"><button class="btn sm" onclick="hc2('${p.id}','copy')">Copy link</button><button class="btn o sm" onclick="hc2('${p.id}','open')">Open</button>${p.dr=='pending'?'':`<button class="btn r sm" onclick="hc2('${p.id}','del')">Delete</button>`}</div></div>`).join(''):'<div class="card mu">Abhi koi project nahi. Pehla lock banao 🔐</div>')}
+function expH(){if(!DB.length)return toast('Export karne ke liye history khali hai');
+ const o={app:'DKLINKS',v:1,items:DB.map(({dr,...p})=>p)};
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(o)],{type:'application/octet-stream'}));a.download='dksavedlinks.dklinks';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast('Export ho gaya ✅')}
+function impH(el){const f=el.files[0];el.value='';if(!f)return;const r=new FileReader();
+ r.onload=()=>{try{const j=JSON.parse(r.result);const arr=Array.isArray(j)?j:j.items;if(!Array.isArray(arr))throw 0;let n=0;
+  arr.slice(0,500).forEach(x=>{if(!x||typeof x.id!='string'||!/^[A-Za-z0-9_-]{1,40}$/.test(x.id)||DB.some(d=>d.id==x.id))return;
+   const ok=a=>Array.isArray(a)?a.filter(t=>t&&typeof t.u=='string').map(t=>({e:String(t.e||'🔗').slice(0,4),t:String(t.t||'').slice(0,100),u:String(t.u).slice(0,1000)})):[];
+   DB.push({id:x.id,name:String(x.name||'Project').slice(0,100),title:String(x.title||'').slice(0,200),desc:String(x.desc||'').slice(0,2000),tasks:ok(x.tasks),mains:ok(x.mains),ad:String(x.ad||'').slice(0,5000),adn:Math.min(4,+x.adn||1),ts:+x.ts||Date.now()});n++});
+  DB.sort((a,b)=>b.ts-a.ts);save();hist();toast(n?n+' project import hue ✅':'Koi naya project nahi mila')}catch(e){toast('File sahi nahi hai ❌')}};
+ r.readAsText(f)}
+function hc2(id,a){const p=DB.find(x=>x.id==id);if(!p)return;
+ if(a=='copy')cp(mkl(p));
+ if(a=='open')window.open(mkl(p),'_blank');
+ if(a=='del'){if(!FB_ON)return ask('⚠️ Delete project?','"'+esc(p.name)+'" is phone se hat jayega.',()=>{DB=DB.filter(x=>x.id!=id);save();hist()});
+  ask('⚠️ Delete request bhejni hai?','"'+esc(p.name)+'" ke liye admin ko request jayegi. Approve hone par link band ho jayega.',async()=>{try{const au=await db.collection('settings').doc('autoDelete').get();const auto=au.exists&&au.data().on===true;const rr=db.collection('deleteRequests').doc(id);
+    await rr.set({linkId:id,name:p.name,title:p.title||'',ts:Date.now(),status:'pending'});
+    if(auto){await db.collection('links').doc(id).update({status:'offline'});await rr.update({status:'approved',doneTs:Date.now(),auto:true})}
+    p.dr='pending';save();hist();toast(auto?'Delete ho gaya ✅':'Request bhej di ✅')}catch(e){toast('Fail, rules check karo')}})}}
 const RK='dk_report';
 const rget=()=>{try{return JSON.parse(localStorage.getItem(RK)||'null')}catch(e){return null}};
 const okImg=x=>/^(data:image\/|https:\/\/)/.test(x||'');
