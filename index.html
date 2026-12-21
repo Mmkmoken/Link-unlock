@@ -131,6 +131,7 @@ const mk=p=>location.href.split('#')[0]+'#u='+enc({n:p.name,t:p.title,d:p.desc,k
 
 function addT(e='▶️',t='',u=''){const d=document.createElement('div');d.className='row';d.innerHTML=`<input class="e" value="${esc(e)}" maxlength="4"><input placeholder="Name (Subscribe)" value="${esc(t)}"><input placeholder="https://" value="${esc(u)}"><button class="btn r sm" onclick="this.parentNode.remove()">✕</button>`;$('tl').appendChild(d)}
 function addM(t='',u=''){const d=document.createElement('div');d.className='row';d.innerHTML=`<input placeholder="Name" value="${esc(t)}"><input placeholder="https://main-link" value="${esc(u)}"><button class="btn r sm" onclick="this.parentNode.remove()">✕</button>`;$('ml').appendChild(d)}
+const fu=u=>{u=(u||'').trim();if(!u)return '';if(!/^[a-z][a-z0-9+.-]*:/i.test(u))u='https://'+u;return /^https?:\/\//i.test(u)?u:''};
 const mkl=p=>FB_ON?location.href.split('#')[0]+'#l='+p.id:mk(p);
 function cloud(p){if(!FB_ON)return Promise.resolve();const r=db.collection('links').doc(p.id);
  return r.get().then(d=>r.set({...p,...(d.exists?{}:{status:'online'})},{merge:true}))}
@@ -139,8 +140,8 @@ function newP(p){editId=p?p.id:null;$('ct').textContent=p?'Reuse / Edit ✏️':
  $('tl').innerHTML='';$('ml').innerHTML='';
  (p?p.tasks:[{e:'▶️',t:'',u:''}]).forEach(x=>addT(x.e,x.t,x.u));(p?p.mains:[{t:'',u:''}]).forEach(x=>addM(x.t,x.u));go('create')}
 async function gen(){
- const tasks=[...$('tl').children].map(r=>{const i=r.querySelectorAll('input');return{e:i[0].value||'🔗',t:i[1].value.trim(),u:i[2].value.trim()}}).filter(x=>x.u);
- const mains=[...$('ml').children].map(r=>{const i=r.querySelectorAll('input');return{t:i[0].value.trim()||'Open Link',u:i[1].value.trim()}}).filter(x=>x.u);
+ const tasks=[...$('tl').children].map(r=>{const i=r.querySelectorAll('input');return{e:i[0].value||'🔗',t:i[1].value.trim(),u:i[2].value.trim()}}).map(x=>({...x,u:fu(x.u)})).filter(x=>x.u);
+ const mains=[...$('ml').children].map(r=>{const i=r.querySelectorAll('input');return{t:i[0].value.trim()||'Open Link',u:fu(i[1].value)}}).filter(x=>x.u);
  if(!$('pn').value.trim())return toast('Project name daalo');
  if(!mains.length)return toast('Main link daalo');
  const p={id:editId||Date.now().toString(36),name:$('pn').value.trim(),title:$('pt').value.trim(),desc:$('pd').value.trim(),tasks,mains,ad:$('ad').value,adn:Math.min(4,+$('an').value||1),ts:Date.now()};
@@ -169,9 +170,9 @@ function unlockView(o){
  const X=o.x;if(X&&(X.script||X.title||X.desc)){const w=document.createElement('div');w.className='card';w.innerHTML=(X.title?'<b>'+esc(X.title)+'</b>':'')+(X.desc?'<p class="mu">'+esc(X.desc)+'</p>':'');ads.appendChild(w);for(let i=0;i<Math.min(4,X.count||1);i++){const q=document.createElement('div');q.className='ad';try{q.appendChild(document.createRange().createContextualFragment(X.script||''))}catch(e){}w.appendChild(q)}}
  const up=()=>{$('pgi').style.width=(T.length?done/T.length*100:100)+'%';$('pgt').textContent=done+' / '+T.length+' complete';
   if(done>=T.length){$('mn').classList.remove('lock');$('mn').innerHTML=M.map((x,i)=>`<div class="card"><b>🔓 ${esc(x.t)}</b><button class="btn w" style="margin-top:10px" onclick="om(${i})">Open Link 🚀</button></div>`).join('');toast('Unlocked 🎉')}};
- window.om=i=>{const u=M[i].u;if(/^https?:\/\//i.test(u))window.open(u,'_blank','noopener');else toast('Invalid link')};
- window.doT=i=>{const b=$('tb'+i);if(b.dataset.s)return;b.dataset.s=1;const u=T[i].u;if(/^https?:\/\//i.test(u))window.open(u,'_blank','noopener');let c=6;b.disabled=true;b.textContent='Wait '+c+'s';
-  const t=setInterval(()=>{c--;b.textContent='Wait '+c+'s';if(c<=0){clearInterval(t);b.textContent='Done ✓';done++;up()}},1000)};
+ window.om=i=>{const u=fu(M[i].u);if(!u)return toast('Link galat hai');window.open(u,'_blank','noopener')};
+ window.doT=i=>{const b=$('tb'+i);if(b.dataset.s)return;const u=fu(T[i].u);if(!u)return toast('Link galat hai');b.dataset.s=1;window.open(u,'_blank','noopener');b.disabled=true;b.textContent='Verifying… 10s';const end=Date.now()+10000;
+  const t=setInterval(()=>{const c=Math.ceil((end-Date.now())/1000);if(c<=0){clearInterval(t);b.textContent='Done ✓';done++;up()}else b.textContent='Verifying… '+c+'s'},250)};
  up()}
 
 async function boot(){
