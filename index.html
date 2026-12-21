@@ -66,7 +66,7 @@ textarea{min-height:90px;resize:vertical}
 <div class="logo grad" style="font-size:1.8rem">DK LINKS UNLOCKER</div><p class="mu">Welcome 👋 Kya karna hai?</p>
 <div class="menu">
 <button onclick="newP()"><span class="ic">🔐</span><span><b>Create a Lock</b><small>Naya unlock link banao</small></span></button>
-<button onclick="go('history')"><span class="ic">🕘</span><span><b>History</b><small id="hc">0 projects</small></span></button>
+</button>
 </div></section>
 
 <section class="page" id="create">
@@ -89,8 +89,7 @@ textarea{min-height:90px;resize:vertical}
 <div class="acts"><button class="btn sm" onclick="cp(cur)">Copy</button><button class="btn o sm" onclick="sh(cur)">Share</button><button class="btn o sm" onclick="window.open(cur)">Open</button></div></div>
 </section>
 
-<section class="page" id="history">
-<div class="top"><button class="back" onclick="go('home')">‹</button><h2>History 🕘</h2></div><div id="hl"></div></section>
+</section>
 
 <section class="page" id="unlock"><div id="ub"></div></section>
 
@@ -119,7 +118,7 @@ let DB=[];try{DB=JSON.parse(localStorage.getItem('dk_links')||'[]')}catch(e){}
 const save=()=>{try{localStorage.setItem('dk_links',JSON.stringify(DB))}catch(e){}};
 let cur='',editId=null;
 function go(p){document.querySelectorAll('.page').forEach(x=>x.classList.remove('on'));$(p).classList.add('on');scrollTo(0,0);
- if(p=='home')$('hc').textContent=DB.length+' projects';if(p=='history')hist()}
+ }
 function toast(m){const t=$('ts');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),2000)}
 function cp(t){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('Copied ✅')).catch(()=>{prompt('Copy karo:',t)})}
 function sh(u){navigator.share?navigator.share({title:'DK LINKS UNLOCKER',url:u}).catch(()=>{}):cp(u)}
@@ -145,19 +144,9 @@ async function gen(){
  if(!$('pn').value.trim())return toast('Project name daalo');
  if(!mains.length)return toast('Main link daalo');
  const p={id:editId||Date.now().toString(36),name:$('pn').value.trim(),title:$('pt').value.trim(),desc:$('pd').value.trim(),tasks,mains,ad:$('ad').value,adn:Math.min(4,+$('an').value||1),ts:Date.now()};
- const i=DB.findIndex(x=>x.id==p.id);i<0?DB.unshift(p):DB[i]=p;save();
+ 
  try{await cloud(p)}catch(e){toast('Cloud save fail, rules check karo')}
  cur=mkl(p);$('ro').textContent=cur;go('result')}
-function hist(){const h=$('hl');if(!DB.length){h.innerHTML='<div class="card mu">Abhi koi project nahi. Pehla lock banao 🔐</div>';return}
- h.innerHTML=DB.map(p=>`<div class="card"><b>🔐 ${esc(p.name)}</b><div class="mu">${p.tasks.length} links • ${p.mains.length} main • ${new Date(p.ts).toLocaleDateString()}</div>
- <div class="acts"><button class="btn sm" onclick="hc2('${p.id}','copy')">Copy link</button><button class="btn o sm" onclick="hc2('${p.id}','reuse')">Reuse/Edit</button><button class="btn o sm" onclick="hc2('${p.id}','dup')">Duplicate</button><button class="btn o sm" onclick="hc2('${p.id}','ren')">Rename</button><button class="btn r sm" onclick="hc2('${p.id}','del')">Delete</button></div></div>`).join('')}
-function hc2(id,a){const p=DB.find(x=>x.id==id);if(!p)return;
- if(a=='copy'){cloud(p).catch(()=>{}).then(()=>cp(mkl(p)))}
- if(a=='reuse')newP(p);
- if(a=='dup'){DB.unshift({...JSON.parse(JSON.stringify(p)),id:Date.now().toString(36),name:p.name+' (copy)',ts:Date.now()});save();hist();toast('Duplicated ✅')}
- if(a=='ren')ask('Rename project','<input id="rn" value="'+esc(p.name)+'">',()=>{const v=$('rn').value.trim();if(v){p.name=v;save();hist()}});
- if(a=='del')ask('⚠️ Delete project?','"'+esc(p.name)+'" permanently delete ho jayega. Ye undo nahi hoga.',()=>{DB=DB.filter(x=>x.id!=id);save();hist();toast('Deleted 🗑️')})}
-
 function unlockView(o){
  const T=o.k||[],M=o.m||[];let done=0;
  $('ub').innerHTML=`<div class="center" style="min-height:auto;padding:10px 0"><div class="ring">🔐</div></div>
