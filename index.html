@@ -54,6 +54,7 @@ textarea{min-height:90px;resize:vertical}
 .toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,80px);background:#161616;color:#fff;padding:12px 18px;border-radius:30px;transition:.3s;z-index:99;font-size:.9rem}.toast.on{transform:translate(-50%,0)}
 .acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .out{word-break:break-all;background:var(--bg);border:1px dashed #d62976;border-radius:12px;padding:12px;font-size:.85rem;margin:10px 0}
+.jn{margin-top:10px}.hi{width:100%;border-radius:18px;margin-top:12px;display:block;border:1px solid var(--bd);cursor:pointer}
 </style>
 </head>
 <body>
@@ -64,10 +65,11 @@ textarea{min-height:90px;resize:vertical}
 
 <section class="page" id="home">
 <div class="logo grad" style="font-size:1.8rem">DK LINKS UNLOCKER</div><p class="mu">Welcome 👋 Kya karna hai?</p>
+<div id="jb"></div>
 <div class="menu">
 <button onclick="newP()"><span class="ic">🔐</span><span><b>Create a Lock</b><small>Naya unlock link banao</small></span></button>
-</button>
-</div></section>
+<button onclick="go('report');rs()"><span class="ic">🚩</span><span><b>Report issue / Delete request</b><small>Admin ko message bhejo</small></span></button>
+</div><div id="ha"></div></section>
 
 <section class="page" id="create">
 <div class="top"><button class="back" onclick="go('home')">‹</button><h2 id="ct">Create a Lock 🔐</h2></div>
@@ -90,6 +92,9 @@ textarea{min-height:90px;resize:vertical}
 </section>
 
 </section>
+
+<section class="page" id="report"><div class="top"><button class="back" onclick="go('home')">‹</button><h2>Report / Delete request 🚩</h2></div>
+<div class="card"><p class="mu">Issue likho ya delete request bhejo (link bhi likh dena). 48 ghante me sirf 1 baar bhej sakte ho.</p><textarea id="rm" maxlength="800" style="margin-top:10px" placeholder="Apna message likho…"></textarea><button class="btn w" style="margin-top:10px" onclick="sendR()">Send ✉️</button></div><div id="rr"></div></section>
 
 <section class="page" id="unlock"><div id="ub"></div></section>
 
@@ -149,7 +154,7 @@ async function gen(){
  cur=mkl(p);$('ro').textContent=cur;go('result')}
 function unlockView(o){
  const T=o.k||[],M=o.m||[];let done=0;
- $('ub').innerHTML=`<div class="center" style="min-height:auto;padding:10px 0"><div class="ring">🔐</div></div>
+ $('ub').innerHTML=`<div class="center" style="min-height:auto;padding:10px 0"><div class="ring" style="border-radius:50%;overflow:hidden">${iconHtml()}</div></div>
  <h2 style="text-align:center">${esc(o.t||o.n)}</h2><p class="mu" style="text-align:center;white-space:pre-wrap">${esc(o.d)}</p>
  <div id="ads"></div>
  <div class="pg"><i id="pgi"></i></div><p class="mu" id="pgt"></p>
@@ -160,10 +165,30 @@ function unlockView(o){
  const up=()=>{$('pgi').style.width=(T.length?done/T.length*100:100)+'%';$('pgt').textContent=done+' / '+T.length+' complete';
   if(done>=T.length){$('mn').classList.remove('lock');$('mn').innerHTML=M.map((x,i)=>`<div class="card"><b>🔓 ${esc(x.t)}</b><button class="btn w" style="margin-top:10px" onclick="om(${i})">Open Link 🚀</button></div>`).join('');toast('Unlocked 🎉')}};
  window.om=i=>{const u=fu(M[i].u);if(!u)return toast('Link galat hai');window.open(u,'_blank','noopener')};
- window.doT=i=>{const b=$('tb'+i);if(b.dataset.s)return;const u=fu(T[i].u);if(!u)return toast('Link galat hai');b.dataset.s=1;window.open(u,'_blank','noopener');b.disabled=true;b.textContent='Verifying… 10s';const end=Date.now()+10000;
+ window.doT=i=>{const b=$('tb'+i);if(b.dataset.s)return;const u=fu(T[i].u);if(!u)return toast('Link galat hai');b.dataset.s=1;window.open(u,'_blank','noopener');b.disabled=true;const VS=Math.min(60,Math.max(3,+CFG.verifySec||10));b.textContent='Verifying… '+VS+'s';const end=Date.now()+VS*1000;
   const t=setInterval(()=>{const c=Math.ceil((end-Date.now())/1000);if(c<=0){clearInterval(t);b.textContent='Done ✓';done++;up()}else b.textContent='Verifying… '+c+'s'},250)};
  up()}
 
+let CFG={};
+const RK='dk_report';
+const rget=()=>{try{return JSON.parse(localStorage.getItem(RK)||'null')}catch(e){return null}};
+const okImg=x=>/^(data:image\/|https:\/\/)/.test(x||'');
+function iconHtml(){const i=CFG.icon;return okImg(i)?`<img src="${esc(i)}" alt="" style="width:100%;height:100%;object-fit:cover">`:esc(i||'🔐')}
+function renderHome(){
+ const J=(CFG.joinLinks&&CFG.joinLinks.length)?CFG.joinLinks:[{e:'📣',t:'JOIN FOR UPDATES',u:'https://t.me/dklinksunloker'}];
+ $('jb').innerHTML=J.map((x,i)=>`<button class="btn w jn" onclick="oj(${i})">${esc(x.e||'🔗')} ${esc(x.t||'JOIN')}</button>`).join('');
+ window.oj=i=>{const u=fu(J[i].u);u?window.open(u,'_blank','noopener'):toast('Link galat hai')};
+ const A=(CFG.homeAds||[]).filter(a=>okImg(a.img));
+ $('ha').innerHTML=A.map((a,i)=>`<img class="hi" src="${esc(a.img)}" alt="" onclick="oa(${i})">`).join('');
+ window.oa=i=>{const u=fu(A[i].u);if(u)window.open(u,'_blank','noopener')}}
+async function rs(){const r=rget();let h='';
+ if(r){let rp='';if(FB_ON){try{const d=await db.collection('reports').doc(r.id).get();if(d.exists&&d.data().reply)rp=d.data().reply}catch(e){}}
+  const left=r.ts+48*36e5-Date.now();
+  h=`<div class="card"><b>Aapka report</b><p class="mu" style="white-space:pre-wrap;margin-top:4px">${esc(r.m)}</p>${left>0?`<p class="mu" style="margin-top:6px">Naya report ${Math.ceil(left/36e5)} ghante baad bhej sakte ho.</p>`:''}</div>`+(rp?`<div class="card"><b>💬 Admin ka reply</b><p style="margin-top:6px;white-space:pre-wrap">${esc(rp)}</p></div>`:'')}
+ $('rr').innerHTML=h}
+async function sendR(){const m=$('rm').value.trim();if(!m)return toast('Message likho');if(!FB_ON)return toast('Firebase config set nahi hai');
+ const r=rget();if(r&&r.ts+48*36e5>Date.now())return toast('48 ghante me sirf 1 report bhej sakte ho');
+ try{const ref=await db.collection('reports').add({msg:m,ts:Date.now(),status:'new',reply:''});localStorage.setItem(RK,JSON.stringify({id:ref.id,ts:Date.now(),m}));$('rm').value='';toast('Report bhej diya ✅');rs()}catch(e){toast('Send fail, rules check karo')}}
 async function boot(){
  setTimeout(()=>$('lb').style.width='100%',50);
  const wait=new Promise(r=>setTimeout(r,4000));
@@ -173,6 +198,7 @@ async function boot(){
    const sv=await db.collection('settings').doc('server').get();
    if(sv.exists&&sv.data().on===false)msg='🛑 Server abhi OFF hai. Thodi der baad try karo.';
    const ad=await db.collection('settings').doc('ads').get();if(ad.exists)X=ad.data();
+   const cf=await db.collection('settings').doc('config').get();if(cf.exists)CFG=cf.data();
   }
   if(!msg&&h.startsWith('#l=')){
    if(!FB_ON)msg='Firebase config set nahi hai.';
@@ -182,7 +208,7 @@ async function boot(){
     else{const p=d.data();o={n:p.name,t:p.title,d:p.desc,k:p.tasks,m:p.mains,a:p.ad,c:p.adn}}}
   }else if(!msg&&h.startsWith('#u=')){try{o=dec(h.slice(3))}catch(e){}}
  }catch(e){}
- await wait;
+ await wait;renderHome();
  if(msg){$('ub').innerHTML='<div class="center"><div class="ring">⚠️</div><h2>'+esc(msg)+'</h2></div>';go('unlock')}
  else if(o){o.x=X;unlockView(o);go('unlock')}else go('lobby')}
 boot();
