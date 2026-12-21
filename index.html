@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DK LINKS UNLOCKER</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔓</text></svg>">
+<style>
+:root{--bg:#fafafa;--card:#fff;--tx:#161616;--mu:#737373;--bd:#e4e4e7;--ig:linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5)}
+@media(prefers-color-scheme:dark){:root{--bg:#0b0b0e;--card:#17171c;--tx:#f5f5f5;--mu:#a0a0aa;--bd:#2a2a32}}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--tx);min-height:100vh;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+body::before{content:"";position:fixed;inset:0;background:radial-gradient(circle at 20% 0,#d6297622,transparent 45%),radial-gradient(circle at 90% 100%,#4f5bd522,transparent 45%);z-index:-1}
+.page{display:none;max-width:560px;margin:0 auto;padding:18px 16px 40px}
+.page.on{display:block;animation:in .25s}
+@keyframes in{from{opacity:0;transform:scale(.98)}}
+@media(min-width:900px){.page{max-width:680px;padding-top:40px}}
+.grad{background:var(--ig);-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo{font-size:2.4rem;font-weight:800;letter-spacing:-1px;line-height:1.1}
+.center{min-height:90vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:18px}
+.ring{width:96px;height:96px;border-radius:28px;background:var(--ig);display:grid;place-items:center;font-size:3rem;box-shadow:0 12px 40px #d6297655}
+.bar{width:220px;height:6px;border-radius:9px;background:var(--bd);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--ig);transition:width 4s linear}
+.btn{border:0;cursor:pointer;font:inherit;font-weight:700;padding:14px 22px;border-radius:14px;color:#fff;background:var(--ig);box-shadow:0 6px 20px #d6297640;transition:transform .15s}
+.btn:active{transform:scale(.96)}
+.btn.sm{padding:9px 14px;font-size:.85rem;border-radius:10px}
+.btn.o{background:var(--card);color:var(--tx);border:1px solid var(--bd);box-shadow:none}
+.btn.r{background:#e11d48;box-shadow:none}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btn.w{width:100%}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:16px;margin:12px 0}
+.menu{display:grid;gap:12px;margin-top:20px}
+.menu button{display:flex;align-items:center;gap:14px;text-align:left;font:inherit;background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:20px;padding:18px;cursor:pointer;transition:.2s}
+.menu button:hover{border-color:#d62976;transform:translateY(-2px)}
+.menu b{display:block;font-size:1.05rem}.menu small{color:var(--mu)}
+.menu .ic{font-size:1.7rem;width:54px;height:54px;border-radius:16px;background:var(--ig);display:grid;place-items:center;flex:none}
+h2{font-size:1.4rem;margin:6px 0 4px}
+label{display:block;font-size:.85rem;font-weight:600;margin:12px 0 6px}
+input,textarea,select{width:100%;font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:12px;outline:0}
+input:focus,textarea:focus,select:focus{border-color:#d62976}
+textarea{min-height:90px;resize:vertical}
+.row{display:flex;gap:8px;margin-bottom:8px}.row .e{width:64px;flex:none;text-align:center}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.top .back{background:none;border:0;color:var(--tx);font-size:1.5rem;cursor:pointer}
+.mu{color:var(--mu);font-size:.85rem}
+.task{display:flex;align-items:center;gap:12px}
+.task .em{font-size:1.6rem;width:50px;height:50px;border-radius:50%;background:var(--ig);display:grid;place-items:center;flex:none}
+.task div{flex:1;min-width:0}.task b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pg{height:8px;background:var(--bd);border-radius:9px;overflow:hidden;margin:10px 0}.pg i{display:block;height:100%;background:var(--ig);width:0;transition:.4s}
+.ad{margin:10px 0;min-height:10px;text-align:center;overflow:hidden}
+.lock{opacity:.5;filter:grayscale(.6)}
+.modal{position:fixed;inset:0;background:#000a;display:none;place-items:center;z-index:50;padding:20px}.modal.on{display:grid}
+.modal .card{max-width:380px;width:100%}
+.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,80px);background:#161616;color:#fff;padding:12px 18px;border-radius:30px;transition:.3s;z-index:99;font-size:.9rem}.toast.on{transform:translate(-50%,0)}
+.acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.out{word-break:break-all;background:var(--bg);border:1px dashed #d62976;border-radius:12px;padding:12px;font-size:.85rem;margin:10px 0}
+</style>
+</head>
+<body>
+
+<section class="page on" id="loader"><div class="center"><div class="ring">🔓</div><div class="logo grad">DK LINKS<br>UNLOCKER</div><div class="bar"><i id="lb"></i></div><div class="mu">Loading…</div></div></section>
+
+<section class="page" id="lobby"><div class="center"><div class="ring">🔐</div><div class="logo grad">DK LINKS<br>UNLOCKER</div><p class="mu">Follow • Subscribe • Unlock ✨<br>Apne links ko lock karo, followers badhao.</p><button class="btn" onclick="go('home')">DK ENTER</button></div></section>
+
+<section class="page" id="home">
+<div class="logo grad" style="font-size:1.8rem">DK LINKS UNLOCKER</div><p class="mu">Welcome 👋 Kya karna hai?</p>
+<div class="menu">
+<button onclick="newP()"><span class="ic">🔐</span><span><b>Create a Lock</b><small>Naya unlock link banao</small></span></button>
+<button onclick="go('history')"><span class="ic">🕘</span><span><b>History</b><small id="hc">0 projects</small></span></button>
+</div></section>
+
+<section class="page" id="create">
+<div class="top"><button class="back" onclick="go('home')">‹</button><h2 id="ct">Create a Lock 🔐</h2></div>
+<div class="card">
+<label>Project name</label><input id="pn" placeholder="e.g. My Gaming Pack">
+<label>Title</label><input id="pt" placeholder="Unlock hone wale page ka title">
+<label>Description</label><textarea id="pd" placeholder="Description likho…"></textarea>
+</div>
+<div class="card"><b>Links with emoji</b><p class="mu">Emoji + naam + link (YouTube, Instagram…)</p><div id="tl" style="margin-top:10px"></div><button class="btn o sm" onclick="addT()">+ Add link</button></div>
+<div class="card"><b>🔑 Main link(s)</b><p class="mu">Sab tasks hone ke baad unlock honge</p><div id="ml" style="margin-top:10px"></div><button class="btn o sm" onclick="addM()">+ Add main link</button></div>
+<div class="card"><b>📢 Ads (optional)</b><label>Ad script / HTML</label><textarea id="ad" placeholder="<script>…</script>"></textarea>
+<label>Ads kitni baar dikhe (max 4)</label><select id="an"><option>1</option><option>2</option><option>3</option><option>4</option></select></div>
+<button class="btn w" onclick="gen()">Generate link ✨</button>
+</section>
+
+<section class="page" id="result">
+<div class="top"><button class="back" onclick="go('home')">‹</button><h2>Link ready 🎉</h2></div>
+<div class="card"><p class="mu">Ye link kisi ko bhi bhejo:</p><div class="out" id="ro"></div>
+<div class="acts"><button class="btn sm" onclick="cp(cur)">Copy</button><button class="btn o sm" onclick="sh(cur)">Share</button><button class="btn o sm" onclick="window.open(cur)">Open</button></div></div>
+</section>
+
+<section class="page" id="history">
+<div class="top"><button class="back" onclick="go('home')">‹</button><h2>History 🕘</h2></div><div id="hl"></div></section>
+
+<section class="page" id="unlock"><div id="ub"></div></section>
+
+<div class="modal" id="md"><div class="card"><b id="mt"></b><div id="mb" style="margin:10px 0"></div><div class="acts" style="justify-content:flex-end"><button class="btn o sm" onclick="cm()">Cancel</button><button class="btn sm" id="mo">OK</button></div></div></div>
+<div class="toast" id="ts"></div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+/* ========= FIREBASE CONFIG: apni values yaha paste karo ========= */
+const firebaseConfig = {
+  apiKey: "AIzaSyC0KzesczTVGrwTiHdC9pp5cZLEfUqeNjo",
+  authDomain: "dk-links-unloker.firebaseapp.com",
+  projectId: "dk-links-unloker",
+  storageBucket: "dk-links-unloker.firebasestorage.app",
+  messagingSenderId: "561698915330",
+  appId: "1:561698915330:web:5dc26ec642e48bcd8ed31b"
+};
+/* ================================================================= */
+let db=null;
+try{if(!/PASTE/.test(firebaseConfig.apiKey)&&window.firebase){firebase.initializeApp(firebaseConfig);db=firebase.firestore()}}catch(e){}
+const FB_ON=!!db;
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let DB=[];try{DB=JSON.parse(localStorage.getItem('dk_links')||'[]')}catch(e){}
+const save=()=>{try{localStorage.setItem('dk_links',JSON.stringify(DB))}catch(e){}};
+let cur='',editId=null;
+function go(p){document.querySelectorAll('.page').forEach(x=>x.classList.remove('on'));$(p).classList.add('on');scrollTo(0,0);
+ if(p=='home')$('hc').textContent=DB.length+' projects';if(p=='history')hist()}
+function toast(m){const t=$('ts');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),2000)}
+function cp(t){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('Copied ✅')).catch(()=>{prompt('Copy karo:',t)})}
+function sh(u){navigator.share?navigator.share({title:'DK LINKS UNLOCKER',url:u}).catch(()=>{}):cp(u)}
+let mcb;function ask(t,b,f){$('mt').textContent=t;$('mb').innerHTML=b;$('md').classList.add('on');mcb=f;$('mo').onclick=()=>{cm();f&&f()}}
+function cm(){$('md').classList.remove('on')}
+const enc=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const dec=s=>JSON.parse(decodeURIComponent(escape(atob(s.replace(/-/g,'+').replace(/_/g,'/')))));
+const mk=p=>location.href.split('#')[0]+'#u='+enc({n:p.name,t:p.title,d:p.desc,k:p.tasks,m:p.mains,a:p.ad,c:p.adn});
+
+function addT(e='▶️',t='',u=''){const d=document.createElement('div');d.className='row';d.innerHTML=`<input class="e" value="${esc(e)}" maxlength="4"><input placeholder="Name (Subscribe)" value="${esc(t)}"><input placeholder="https://" value="${esc(u)}"><button class="btn r sm" onclick="this.parentNode.remove()">✕</button>`;$('tl').appendChild(d)}
+function addM(t='',u=''){const d=document.createElement('div');d.className='row';d.innerHTML=`<input placeholder="Name" value="${esc(t)}"><input placeholder="https://main-link" value="${esc(u)}"><button class="btn r sm" onclick="this.parentNode.remove()">✕</button>`;$('ml').appendChild(d)}
+const mkl=p=>FB_ON?location.href.split('#')[0]+'#l='+p.id:mk(p);
+function cloud(p){if(!FB_ON)return Promise.resolve();const r=db.collection('links').doc(p.id);
+ return r.get().then(d=>r.set({...p,...(d.exists?{}:{status:'online'})},{merge:true}))}
+function newP(p){editId=p?p.id:null;$('ct').textContent=p?'Reuse / Edit ✏️':'Create a Lock 🔐';
+ $('pn').value=p?p.name:'';$('pt').value=p?p.title:'';$('pd').value=p?p.desc:'';$('ad').value=p?p.ad:'';$('an').value=p?p.adn:1;
+ $('tl').innerHTML='';$('ml').innerHTML='';
+ (p?p.tasks:[{e:'▶️',t:'',u:''}]).forEach(x=>addT(x.e,x.t,x.u));(p?p.mains:[{t:'',u:''}]).forEach(x=>addM(x.t,x.u));go('create')}
+async function gen(){
+ const tasks=[...$('tl').children].map(r=>{const i=r.querySelectorAll('input');return{e:i[0].value||'🔗',t:i[1].value.trim(),u:i[2].value.trim()}}).filter(x=>x.u);
+ const mains=[...$('ml').children].map(r=>{const i=r.querySelectorAll('input');return{t:i[0].value.trim()||'Open Link',u:i[1].value.trim()}}).filter(x=>x.u);
+ if(!$('pn').value.trim())return toast('Project name daalo');
+ if(!mains.length)return toast('Main link daalo');
+ const p={id:editId||Date.now().toString(36),name:$('pn').value.trim(),title:$('pt').value.trim(),desc:$('pd').value.trim(),tasks,mains,ad:$('ad').value,adn:Math.min(4,+$('an').value||1),ts:Date.now()};
+ const i=DB.findIndex(x=>x.id==p.id);i<0?DB.unshift(p):DB[i]=p;save();
+ try{await cloud(p)}catch(e){toast('Cloud save fail, rules check karo')}
+ cur=mkl(p);$('ro').textContent=cur;go('result')}
+function hist(){const h=$('hl');if(!DB.length){h.innerHTML='<div class="card mu">Abhi koi project nahi. Pehla lock banao 🔐</div>';return}
+ h.innerHTML=DB.map(p=>`<div class="card"><b>🔐 ${esc(p.name)}</b><div class="mu">${p.tasks.length} links • ${p.mains.length} main • ${new Date(p.ts).toLocaleDateString()}</div>
+ <div class="acts"><button class="btn sm" onclick="hc2('${p.id}','copy')">Copy link</button><button class="btn o sm" onclick="hc2('${p.id}','reuse')">Reuse/Edit</button><button class="btn o sm" onclick="hc2('${p.id}','dup')">Duplicate</button><button class="btn o sm" onclick="hc2('${p.id}','ren')">Rename</button><button class="btn r sm" onclick="hc2('${p.id}','del')">Delete</button></div></div>`).join('')}
+function hc2(id,a){const p=DB.find(x=>x.id==id);if(!p)return;
+ if(a=='copy'){cloud(p).catch(()=>{}).then(()=>cp(mkl(p)))}
+ if(a=='reuse')newP(p);
+ if(a=='dup'){DB.unshift({...JSON.parse(JSON.stringify(p)),id:Date.now().toString(36),name:p.name+' (copy)',ts:Date.now()});save();hist();toast('Duplicated ✅')}
+ if(a=='ren')ask('Rename project','<input id="rn" value="'+esc(p.name)+'">',()=>{const v=$('rn').value.trim();if(v){p.name=v;save();hist()}});
+ if(a=='del')ask('⚠️ Delete project?','"'+esc(p.name)+'" permanently delete ho jayega. Ye undo nahi hoga.',()=>{DB=DB.filter(x=>x.id!=id);save();hist();toast('Deleted 🗑️')})}
+
+function unlockView(o){
+ const T=o.k||[],M=o.m||[];let done=0;
+ $('ub').innerHTML=`<div class="center" style="min-height:auto;padding:10px 0"><div class="ring">🔐</div></div>
+ <h2 style="text-align:center">${esc(o.t||o.n)}</h2><p class="mu" style="text-align:center;white-space:pre-wrap">${esc(o.d)}</p>
+ <div id="ads"></div>
+ <div class="pg"><i id="pgi"></i></div><p class="mu" id="pgt"></p>
+ <div id="tk">${T.map((x,i)=>`<div class="card task"><span class="em">${esc(x.e)}</span><div><b>${esc(x.t||'Open')}</b><span class="mu">Step ${i+1}</span></div><button class="btn sm" id="tb${i}" onclick="doT(${i})">Open</button></div>`).join('')}</div>
+ <div id="mn" class="lock">${M.map(x=>`<div class="card"><b>🔑 ${esc(x.t)}</b><button class="btn w" style="margin-top:10px" disabled>Locked 🔒</button></div>`).join('')}</div>`;
+ const ads=$('ads');if(o.a)for(let i=0;i<Math.min(4,o.c||1);i++){const s=document.createElement('div');s.className='ad';try{s.appendChild(document.createRange().createContextualFragment(o.a))}catch(e){}ads.appendChild(s)}
+ const X=o.x;if(X&&(X.script||X.title||X.desc)){const w=document.createElement('div');w.className='card';w.innerHTML=(X.title?'<b>'+esc(X.title)+'</b>':'')+(X.desc?'<p class="mu">'+esc(X.desc)+'</p>':'');ads.appendChild(w);for(let i=0;i<Math.min(4,X.count||1);i++){const q=document.createElement('div');q.className='ad';try{q.appendChild(document.createRange().createContextualFragment(X.script||''))}catch(e){}w.appendChild(q)}}
+ const up=()=>{$('pgi').style.width=(T.length?done/T.length*100:100)+'%';$('pgt').textContent=done+' / '+T.length+' complete';
+  if(done>=T.length){$('mn').classList.remove('lock');$('mn').innerHTML=M.map((x,i)=>`<div class="card"><b>🔓 ${esc(x.t)}</b><button class="btn w" style="margin-top:10px" onclick="om(${i})">Open Link 🚀</button></div>`).join('');toast('Unlocked 🎉')}};
+ window.om=i=>{const u=M[i].u;if(/^https?:\/\//i.test(u))window.open(u,'_blank','noopener');else toast('Invalid link')};
+ window.doT=i=>{const b=$('tb'+i);if(b.dataset.s)return;b.dataset.s=1;const u=T[i].u;if(/^https?:\/\//i.test(u))window.open(u,'_blank','noopener');let c=6;b.disabled=true;b.textContent='Wait '+c+'s';
+  const t=setInterval(()=>{c--;b.textContent='Wait '+c+'s';if(c<=0){clearInterval(t);b.textContent='Done ✓';done++;up()}},1000)};
+ up()}
+
+async function boot(){
+ setTimeout(()=>$('lb').style.width='100%',50);
+ const wait=new Promise(r=>setTimeout(r,4000));
+ let o=null,msg='',X=null;const h=location.hash;
+ try{
+  if(FB_ON){
+   const sv=await db.collection('settings').doc('server').get();
+   if(sv.exists&&sv.data().on===false)msg='🛑 Server abhi OFF hai. Thodi der baad try karo.';
+   const ad=await db.collection('settings').doc('ads').get();if(ad.exists)X=ad.data();
+  }
+  if(!msg&&h.startsWith('#l=')){
+   if(!FB_ON)msg='Firebase config set nahi hai.';
+   else{const d=await db.collection('links').doc(h.slice(3)).get();
+    if(!d.exists)msg='Link nahi mila ❌';
+    else if(d.data().status==='offline')msg='Ye link offline hai 🚫';
+    else{const p=d.data();o={n:p.name,t:p.title,d:p.desc,k:p.tasks,m:p.mains,a:p.ad,c:p.adn}}}
+  }else if(!msg&&h.startsWith('#u=')){try{o=dec(h.slice(3))}catch(e){}}
+ }catch(e){}
+ await wait;
+ if(msg){$('ub').innerHTML='<div class="center"><div class="ring">⚠️</div><h2>'+esc(msg)+'</h2></div>';go('unlock')}
+ else if(o){o.x=X;unlockView(o);go('unlock')}else go('lobby')}
+boot();
+</script>
+</body>
+</html>
