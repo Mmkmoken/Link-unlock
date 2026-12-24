@@ -69,6 +69,7 @@ textarea{min-height:90px;resize:vertical}
 <div class="menu">
 <button onclick="newP()"><span class="ic">🔐</span><span><b>Create a Lock</b><small>Naya unlock link banao</small></span></button>
 <button onclick="go('history')"><span class="ic">🕘</span><span><b>History</b><small>Aapke bane hue links</small></span></button>
+<button onclick="go('notes')"><span class="ic">📝</span><span><b>Notes</b><small>Ad scripts aur notes save karo</small></span></button>
 <button onclick="go('report');rs()"><span class="ic">🚩</span><span><b>Report issue / Delete request</b><small>Admin ko message bhejo</small></span></button>
 </div><div id="ha"></div></section>
 
@@ -82,6 +83,7 @@ textarea{min-height:90px;resize:vertical}
 <div class="card"><b>Links with emoji</b><p class="mu">Emoji + naam + link (YouTube, Instagram…)</p><div id="tl" style="margin-top:10px"></div><button class="btn o sm" onclick="addT()">+ Add link</button></div>
 <div class="card"><b>🔑 Main link(s)</b><p class="mu">Sab tasks hone ke baad unlock honge</p><div id="ml" style="margin-top:10px"></div><button class="btn o sm" onclick="addM()">+ Add main link</button></div>
 <div class="card"><b>📢 Ads (optional)</b><label>Ad script / HTML</label><textarea id="ad" placeholder="<script>…</script>"></textarea>
+<label>📝 Notes se script lao (optional)</label><select id="np" onchange="useN(this)"></select>
 <label>Ads kitni baar dikhe (max 4)</label><select id="an"><option>1</option><option>2</option><option>3</option><option>4</option></select></div>
 <button class="btn w" onclick="gen()">Generate link ✨</button>
 </section>
@@ -97,6 +99,16 @@ textarea{min-height:90px;resize:vertical}
 <section class="page" id="history"><div class="top"><button class="back" onclick="go('home')">‹</button><h2>History 🕘</h2></div><p class="mu">Ye sirf aapke is phone me save hai.</p>
 <div class="acts" style="margin:8px 0 4px"><button class="btn o sm" onclick="expH()">⬆️ Export</button><button class="btn o sm" onclick="$('imf').click()">⬇️ Import</button></div>
 <input type="file" id="imf" accept=".dklinks,.json,application/json" style="display:none" onchange="impH(this)"><div id="hl"></div></section>
+
+<section class="page" id="notes"><div class="top"><button class="back" onclick="go('home')">‹</button><h2>Notes 📝</h2></div>
+<div class="acts" style="margin:8px 0"><button class="btn sm" onclick="newN()">+ Add note</button><button class="btn o sm" onclick="expN()">⬆️ Export</button><button class="btn o sm" onclick="$('nimf').click()">⬇️ Import</button></div>
+<input type="file" id="nimf" accept=".dknotes,.json,application/json" style="display:none" onchange="impN(this)">
+<input id="nq" placeholder="🔎 Note title search karo" oninput="rn()" style="margin:6px 0"><div class="mu" id="nc"></div><div id="nl"></div></section>
+
+<section class="page" id="note"><div class="top"><button class="back" onclick="nBack()">‹</button><h2>Note ✍️</h2></div>
+<div class="card"><input id="ntl" placeholder="Title" oninput="nAuto()"><textarea id="nb" placeholder="Yaha likho… (ad script bhi save kar sakte ho)" oninput="nAuto()" style="min-height:45vh;margin-top:10px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9rem"></textarea>
+<div class="mu" id="nst" style="margin-top:8px"></div>
+<div class="acts"><button class="btn sm" onclick="saveNote()">Save ✅</button><button class="btn o sm" onclick="cp($('nb').value)">Copy note</button><button class="btn r sm" onclick="delN()">Delete</button></div></div></section>
 
 <section class="page" id="report"><div class="top"><button class="back" onclick="go('home')">‹</button><h2>Report / Delete request 🚩</h2></div>
 <div class="card"><p class="mu">Issue likho ya delete request bhejo (link bhi likh dena). 48 ghante me sirf 1 baar bhej sakte ho.</p><textarea id="rm" maxlength="800" style="margin-top:10px" placeholder="Apna message likho…"></textarea><button class="btn w" style="margin-top:10px" onclick="sendR()">Send ✉️</button></div><div id="rr"></div></section>
@@ -127,7 +139,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 let DB=[];try{DB=JSON.parse(localStorage.getItem('dk_links')||'[]')}catch(e){}
 const save=()=>{try{localStorage.setItem('dk_links',JSON.stringify(DB))}catch(e){}};
 let cur='',editId=null;
-function go(p){document.querySelectorAll('.page').forEach(x=>x.classList.remove('on'));$(p).classList.add('on');scrollTo(0,0);if(p=='history')hist()}
+function go(p){document.querySelectorAll('.page').forEach(x=>x.classList.remove('on'));$(p).classList.add('on');scrollTo(0,0);if(p=='history')hist();if(p=='notes')rn()}
 function toast(m){const t=$('ts');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),2000)}
 function cp(t){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('Copied ✅')).catch(()=>{prompt('Copy karo:',t)})}
 function sh(u){navigator.share?navigator.share({title:'DK LINKS UNLOCKER',url:u}).catch(()=>{}):cp(u)}
@@ -146,7 +158,7 @@ function cloud(p){if(!FB_ON)return Promise.resolve();const r=db.collection('link
 function newP(p){editId=p?p.id:null;$('ct').textContent=p?'Reuse / Edit ✏️':'Create a Lock 🔐';
  $('pn').value=p?p.name:'';$('pt').value=p?p.title:'';$('pd').value=p?p.desc:'';$('ad').value=p?p.ad:'';$('an').value=p?p.adn:1;
  $('tl').innerHTML='';$('ml').innerHTML='';
- (p?p.tasks:[{e:'▶️',t:'',u:''}]).forEach(x=>addT(x.e,x.t,x.u));(p?p.mains:[{t:'',u:''}]).forEach(x=>addM(x.t,x.u));go('create')}
+ (p?p.tasks:[{e:'▶️',t:'',u:''}]).forEach(x=>addT(x.e,x.t,x.u));(p?p.mains:[{t:'',u:''}]).forEach(x=>addM(x.t,x.u));fillNP();go('create')}
 async function gen(){
  const tasks=[...$('tl').children].map(r=>{const i=r.querySelectorAll('input');return{e:i[0].value||'🔗',t:i[1].value.trim(),u:i[2].value.trim()}}).map(x=>({...x,u:fu(x.u)})).filter(x=>x.u);
  const mains=[...$('ml').children].map(r=>{const i=r.querySelectorAll('input');return{t:i[0].value.trim()||'Open Link',u:fu(i[1].value)}}).filter(x=>x.u);
@@ -174,6 +186,31 @@ function unlockView(o){
   const t=setInterval(()=>{const c=Math.ceil((end-Date.now())/1000);if(c<=0){clearInterval(t);b.textContent='Done ✓';done++;up()}else b.textContent='Verifying… '+c+'s'},250)};
  up()}
 
+let NT=[];try{NT=JSON.parse(localStorage.getItem('dk_notes')||'[]')}catch(e){}
+const saveN=()=>{try{localStorage.setItem('dk_notes',JSON.stringify(NT))}catch(e){toast('Storage full hai')}};
+const wc=t=>(t.trim().match(/\S+/g)||[]).length;
+let cn=null,nt;
+function rn(){const q=$('nq').value.toLowerCase().trim();const a=NT.filter(n=>!q||(n.title||'').toLowerCase().includes(q));$('nc').textContent=a.length+' notes';
+ $('nl').innerHTML=a.length?a.map(n=>`<div class="card" style="cursor:pointer" onclick="openN('${n.id}')"><b>📝 ${esc(n.title||'Untitled')}</b><div class="mu">${wc(n.body)} words • ${new Date(n.ts).toLocaleDateString()}</div><div class="mu" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(n.body.slice(0,80))}</div></div>`).join(''):'<div class="card mu">Koi note nahi mila. + Add note dabao.</div>'}
+function newN(){cn={id:Date.now().toString(36),title:'',body:'',ts:Date.now()};showN()}
+function openN(id){cn=NT.find(x=>x.id==id);if(cn)showN()}
+function showN(){$('ntl').value=cn.title;$('nb').value=cn.body;ns('');go('note')}
+function ns(m){const b=$('nb').value;$('nst').textContent=wc(b)+' words • '+b.length+' characters'+(m?' • '+m:'')}
+function nAuto(){ns('Typing…');clearTimeout(nt);nt=setTimeout(()=>saveNote(true),700)}
+function saveNote(auto){if(!cn)return;const t=$('ntl').value.trim(),b=$('nb').value;if(!t&&!b.trim()){if(!auto)toast('Pehle kuch likho');return}
+ cn.title=t;cn.body=b;cn.ts=Date.now();if(!NT.includes(cn))NT.unshift(cn);saveN();ns('Saved ✓');if(!auto)toast('Saved ✅')}
+function nBack(){clearTimeout(nt);saveNote(true);go('notes')}
+function delN(){ask('⚠️ Note delete karna hai?','Ye note hamesha ke liye hat jayega.',()=>{NT=NT.filter(x=>x!==cn);saveN();cn=null;go('notes');toast('Deleted 🗑️')})}
+addEventListener('pagehide',()=>{if($('note').classList.contains('on'))saveNote(true)});
+function fillNP(){$('np').innerHTML='<option value="">— note chuno —</option>'+NT.map(n=>`<option value="${n.id}">${esc(n.title||'Untitled')}</option>`).join('')}
+function useN(el){const n=NT.find(x=>x.id==el.value);if(n){$('ad').value=n.body;toast('Script daal diya ✅')}}
+function expN(){if(!NT.length)return toast('Export karne ke liye koi note nahi');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({app:'DKNOTES',v:1,items:NT})],{type:'application/octet-stream'}));a.download='dksavednotes.dknotes';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast('Backup ho gaya ✅')}
+function impN(el){const f=el.files[0];el.value='';if(!f)return;const r=new FileReader();
+ r.onload=()=>{try{const j=JSON.parse(r.result);const arr=Array.isArray(j)?j:j.items;if(!Array.isArray(arr))throw 0;let n=0;
+  arr.slice(0,1000).forEach(x=>{if(!x||typeof x.id!='string'||!/^[A-Za-z0-9_-]{1,40}$/.test(x.id))return;const o={id:x.id,title:String(x.title||'').slice(0,200),body:String(x.body||'').slice(0,200000),ts:+x.ts||Date.now()};
+   const i=NT.findIndex(d=>d.id==o.id);if(i<0){NT.push(o);n++}else if(o.ts>NT[i].ts){NT[i]=o;n++}});
+  NT.sort((a,b)=>b.ts-a.ts);saveN();rn();toast(n?n+' notes import hue ✅':'Koi naya note nahi mila')}catch(e){toast('File sahi nahi hai ❌')}};
+ r.readAsText(f)}
 let CFG={};
 async function hist(){const h=$('hl');let notes='';
  if(FB_ON&&DB.length){for(const p of [...DB]){try{const r=await db.collection('deleteRequests').doc(p.id).get();
