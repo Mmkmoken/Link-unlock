@@ -110,6 +110,8 @@ textarea{min-height:90px;resize:vertical}
 <div class="mu" id="nst" style="margin-top:8px"></div>
 <div class="acts"><button class="btn sm" onclick="saveNote()">Save ✅</button><button class="btn o sm" onclick="cp($('nb').value)">Copy note</button><button class="btn r sm" onclick="delN()">Delete</button></div></div></section>
 
+<section class="page" id="expired"><div class="center"><div class="ring">⏳</div><h2 id="et"></h2><p class="mu" id="em" style="white-space:pre-wrap"></p><div id="eb" style="width:100%;max-width:340px"></div><button class="btn o sm" onclick="go('home')">‹ Home</button></div></section>
+
 <section class="page" id="report"><div class="top"><button class="back" onclick="go('home')">‹</button><h2>Report / Delete request 🚩</h2></div>
 <div class="card"><p class="mu">Issue likho ya delete request bhejo (link bhi likh dena). 48 ghante me sirf 1 baar bhej sakte ho.</p><textarea id="rm" maxlength="800" style="margin-top:10px" placeholder="Apna message likho…"></textarea><button class="btn w" style="margin-top:10px" onclick="sendR()">Send ✉️</button></div><div id="rr"></div></section>
 
@@ -155,11 +157,12 @@ const fu=u=>{u=(u||'').trim();if(!u)return '';if(!/^[a-z][a-z0-9+.-]*:/i.test(u)
 const mkl=p=>FB_ON?location.href.split('#')[0]+'#l='+p.id:mk(p);
 function cloud(p){if(!FB_ON)return Promise.resolve();const r=db.collection('links').doc(p.id);
  return r.get().then(d=>r.set({...p,...(d.exists?{}:{status:'online'})},{merge:true}))}
-function newP(p){editId=p?p.id:null;$('ct').textContent=p?'Reuse / Edit ✏️':'Create a Lock 🔐';
+function newP0(p){editId=p?p.id:null;$('ct').textContent=p?'Reuse / Edit ✏️':'Create a Lock 🔐';
  $('pn').value=p?p.name:'';$('pt').value=p?p.title:'';$('pd').value=p?p.desc:'';$('ad').value=p?p.ad:'';$('an').value=p?p.adn:1;
  $('tl').innerHTML='';$('ml').innerHTML='';
  (p?p.tasks:[{e:'▶️',t:'',u:''}]).forEach(x=>addT(x.e,x.t,x.u));(p?p.mains:[{t:'',u:''}]).forEach(x=>addM(x.t,x.u));fillNP();go('create')}
 async function gen(){
+ if(await expd())return;
  const tasks=[...$('tl').children].map(r=>{const i=r.querySelectorAll('input');return{e:i[0].value||'🔗',t:i[1].value.trim(),u:i[2].value.trim()}}).map(x=>({...x,u:fu(x.u)})).filter(x=>x.u);
  const mains=[...$('ml').children].map(r=>{const i=r.querySelectorAll('input');return{t:i[0].value.trim()||'Open Link',u:fu(i[1].value)}}).filter(x=>x.u);
  if(!$('pn').value.trim())return toast('Project name daalo');
@@ -211,6 +214,13 @@ function impN(el){const f=el.files[0];el.value='';if(!f)return;const r=new FileR
    const i=NT.findIndex(d=>d.id==o.id);if(i<0){NT.push(o);n++}else if(o.ts>NT[i].ts){NT[i]=o;n++}});
   NT.sort((a,b)=>b.ts-a.ts);saveN();rn();toast(n?n+' notes import hue ✅':'Koi naya note nahi mila')}catch(e){toast('File sahi nahi hai ❌')}};
  r.readAsText(f)}
+let EXP=null,EXB=[];
+async function expd(){let e=EXP;if(FB_ON){try{const d=await db.collection('settings').doc('expiry').get();e=d.exists?d.data():null;EXP=e}catch(x){}}
+ if(e&&e.on){showExp(e);return true}return false}
+async function newP(p){if(await expd())return;newP0(p)}
+function showExp(e){$('et').textContent=e.title||'App Expired ⚠️';$('em').textContent=e.msg||'Ye version expire ho gaya hai. Naya app/website update lo.';
+ EXB=(e.buttons||[]).filter(b=>fu(b.u));
+ $('eb').innerHTML=EXB.map((b,i)=>`<button class="btn w jn" onclick="window.open(fu(EXB[${i}].u),'_blank','noopener')">${esc(b.e||'🔗')} ${esc(b.t||'Open')}</button>`).join('');go('expired')}
 let CFG={};
 async function hist(){const h=$('hl');let notes='';
  if(FB_ON&&DB.length){for(const p of [...DB]){try{const r=await db.collection('deleteRequests').doc(p.id).get();
